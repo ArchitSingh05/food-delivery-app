@@ -24,5 +24,13 @@ public class AdminService {
     public void deleteAdmin(Long id) {
         adminRepository.deleteById(id);
     }
+    
+    public Admin updateAdmin(Long id, Admin admin) {
+    Admin existing = adminRepository.findById(id).orElse(null);
+    existing.setName(admin.getName());
+    existing.setEmail(admin.getEmail());
+    existing.setPassword(admin.getPassword());
+    return adminRepository.save(existing);
+}
 
 }
