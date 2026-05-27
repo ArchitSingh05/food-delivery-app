@@ -1,5 +1,5 @@
 package com.fooddelivey;
-
+import java.time.Instant;
 import jakarta.persistence.*;
 
 @Entity
@@ -10,7 +10,19 @@ public class Admin {
     private Long id;
     private String name;
     private String email;
-     private String password;
+    private String password;
+    private java.time.Instant createdAt;
+    private java.time.Instant updatedAt;
+    @PrePersist
+public void prePersist() {
+    createdAt = Instant.now();
+    updatedAt = Instant.now();
+            }
+
+@PreUpdate
+public void preUpdate() {
+    updatedAt = Instant.now();
+        }
 
     // Getters and Setters
     public Long getId() {
@@ -43,5 +55,17 @@ public class Admin {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+    public Instant getCreatedAt() {
+    return createdAt;
+            }
+    public void setCreatedAt(Instant createdAt) {
+        this.createdAt = createdAt;
+    }
+    public Instant getUpdatedAt() {
+        return updatedAt;
+    }
+    public void setUpdatedAt(Instant updatedAt) {
+        this.updatedAt = updatedAt;
     }
 }
