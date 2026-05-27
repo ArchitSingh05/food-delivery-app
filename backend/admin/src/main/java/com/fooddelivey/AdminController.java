@@ -26,10 +26,13 @@ public class AdminController {
         // call adminServices.createAdmin(admin)
         return adminService.createAdmin(admin);
     }
+
+        @PutMapping("/{id}")
+            public Admin updateAdmin(@PathVariable Long id, @RequestBody Admin admin) {
+        return adminService.updateAdmin(id, admin);
+}
     @DeleteMapping("/{id}")
     public void deleteAdmin(@PathVariable Long id) {
         adminService.deleteAdmin(id);
     }
-
-    
 }
