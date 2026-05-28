@@ -1,6 +1,7 @@
 package com.fooddelivey;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
@@ -31,8 +32,9 @@ public class AdminController {
             public Admin updateAdmin(@PathVariable Long id, @RequestBody Admin admin) {
         return adminService.updateAdmin(id, admin);
 }
-    @DeleteMapping("/{id}")
-    public void deleteAdmin(@PathVariable Long id) {
-        adminService.deleteAdmin(id);
-    }
+  @DeleteMapping("/{id}")
+public ResponseEntity<Void> deleteAdmin(@PathVariable Long id) {
+    adminService.deleteAdmin(id);
+    return ResponseEntity.ok().build();
+}
 }
