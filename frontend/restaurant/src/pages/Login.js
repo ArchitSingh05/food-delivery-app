@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+const API_BASE_URL = "https://food-delivery-restaurant-353860221572.us-central1.run.app";
 
+export default API_BASE_URL;
 function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -8,7 +10,7 @@ function Login() {
   const navigate = useNavigate();
 
 const handleLogin = async () => {
-    const response = await fetch('http://localhost:8081/api/restaurants/login', {
+    const response = await fetch(`${API_BASE_URL}/api/restaurants/login`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
