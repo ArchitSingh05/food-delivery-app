@@ -1,8 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-const API_BASE_URL = "https://food-delivery-restaurant-353860221572.us-central1.run.app";
-
-export default API_BASE_URL;
+import API_BASE_URL from '../config';
 function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
