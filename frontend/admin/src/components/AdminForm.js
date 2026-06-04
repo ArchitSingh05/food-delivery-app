@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import API_BASE_URL from '../config';
 import './AdminForm.css';
 
 function AdminForm(props) {
@@ -23,7 +24,7 @@ function AdminForm(props) {
             setErrors(newErrors);
             return;
         }
-        fetch('http://localhost:8080/admin', {
+       fetch(`${API_BASE_URL}/admin`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(formData)

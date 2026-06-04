@@ -1,18 +1,19 @@
 import React, { useState, useEffect } from 'react';
 import './AdminList.css';
+import API_BASE_URL from '../config';
 
 export default function AdminList(props) {
     const [admins, setAdmins] = useState([]);
 
     useEffect(() => {
-        fetch('http://localhost:8080/admin')
+       fetch(`${API_BASE_URL}/admin`)
             .then(response => response.json())
             .then(data => setAdmins(data))
             .catch(error => console.error('Error fetching admins:', error));
     }, [props.refresh]);
 
     const deleteAdmin = (id) => {
-        fetch(`http://localhost:8080/admin/${id}`, {
+       fetch(`${API_BASE_URL}/admin/${id}`, {
             method: 'DELETE'
         })
         .then((response) => {

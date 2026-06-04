@@ -1,2 +1,6 @@
+com\fooddelivey\AdminService.class
 com\fooddelivey\Admin.class
 com\fooddelivey\AdminBackendApi.class
+com\fooddelivey\AdminController.class
+com\fooddelivey\AdminRepository.class
+com\fooddelivey\CorsConfig.class
