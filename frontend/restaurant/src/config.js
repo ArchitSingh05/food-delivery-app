@@ -1,3 +1,3 @@
-const API_BASE_URL = "https://food-delivery-restaurant-353860221572.us-central1.run.app";
+const API_BASE_URL = process.env.REACT_APP_API_URL;
 
 export default API_BASE_URL;
