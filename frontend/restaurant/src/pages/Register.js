@@ -10,7 +10,7 @@ function Register() {
 
   const navigate = useNavigate();
   const handleRegister = async () => {
-    const response = await fetch('http://localhost:8081/api/restaurants/register', {
+    const response = await fetch(`${API_BASE_URL}/api/restaurants/register`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
